@@ -1,0 +1,82 @@
+erDiagram
+    USERS ||--o{ WATER_ISSUES : reports
+    USERS ||--o{ ISSUE_MEDIA : uploads
+    USERS ||--o{ WORK_ORDERS : coordinates
+    USERS ||--o{ WORK_ORDERS : assigned_to
+    USERS ||--o{ WORK_ORDERS : verifies
+    USERS ||--o{ ISSUE_EVENTS : performs
+    WATER_ISSUES ||--o{ ISSUE_MEDIA : evidence
+    WATER_ISSUES ||--o{ ISSUE_EVENTS : history
+    WATER_ISSUES ||--o{ FEEDBACK : receives
+    WATER_ISSUES ||--o{ WORK_ORDERS : repaired_by
+    WATER_ISSUES ||--o{ WATER_ISSUES : canonical_group
+    WORK_ORDERS ||--o{ ISSUE_MEDIA : repair_photos
+    WORK_ORDERS ||--o{ ISSUE_EVENTS : work_history
+    ISSUE_MEDIA ||--|| ISSUE_MEDIA_CONTENT : binary_content
+    WATER_ISSUES ||--o{ DUPLICATE_DETECTION_RESULTS : source_comparisons
+    WATER_ISSUES ||--o{ DUPLICATE_DETECTION_RESULTS : candidate_comparisons
+
+    USERS {
+        BIGINT id PK
+        VARCHAR name
+        VARCHAR email UK
+        VARCHAR password
+        VARCHAR role
+    }
+    WATER_ISSUES {
+        BIGINT id PK
+        BIGINT reporter_id FK
+        BIGINT canonical_issue_id FK
+        VARCHAR status
+        VARCHAR priority_level
+        INT priority_score
+        DATETIME priority_calculated_at
+    }
+    ISSUE_MEDIA {
+        BIGINT id PK
+        BIGINT issue_id FK
+        BIGINT work_order_id FK
+        BIGINT uploaded_by FK
+        VARCHAR evidence_type
+        VARCHAR image_hash
+    }
+    ISSUE_MEDIA_CONTENT {
+        BIGINT issue_media_id PK, FK
+        LONGBLOB content
+    }
+    ISSUE_EVENTS {
+        BIGINT id PK
+        BIGINT issue_id FK
+        BIGINT work_order_id FK
+        BIGINT performed_by FK
+        VARCHAR event_type
+        VARCHAR previous_status
+        VARCHAR new_status
+    }
+    WORK_ORDERS {
+        BIGINT id PK
+        BIGINT issue_id FK
+        BIGINT technician_id FK
+        BIGINT coordinator_id FK
+        BIGINT verified_by FK
+        DOUBLE gps_accuracy_meters
+        DATETIME gps_verified_at
+        VARCHAR verification_decision
+    }
+    DUPLICATE_DETECTION_RESULTS {
+        BIGINT id PK
+        BIGINT source_issue_id FK
+        BIGINT candidate_issue_id FK
+        DOUBLE distance_m
+        DOUBLE gps_score
+        DOUBLE address_score
+        DOUBLE image_score
+        DOUBLE combined_score
+    }
+    FEEDBACK {
+        BIGINT id PK
+        BIGINT issue_id FK
+        BIGINT user_id FK
+        INT rating
+        BOOLEAN issue_resolved
+    }
