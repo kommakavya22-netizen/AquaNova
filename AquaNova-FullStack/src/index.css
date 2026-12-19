@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --an-navy: #071B2B;
+    --an-dark-blue: #102C40;
+    --an-aqua: #00B4D8;
+    --an-turquoise: #00D6B5;
+    --an-bg: #F4F8FB;
+    --an-surface: #FFFFFF;
+    --an-text: #152D3C;
+    --an-high: #DC2626;
+    --an-medium: #F59E0B;
+    --an-low: #16A34A;
+    --an-resolved: #2563EB;
+  }
+
+  body {
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--an-bg);
+    color: var(--an-text);
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Custom Leaflet marker styling for priority visualization */
+.aquanova-marker-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.aquanova-marker-pin {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(7, 27, 43, 0.35);
+  position: relative;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aquanova-marker-pin:hover {
+  transform: scale(1.15);
+}
+
+.aquanova-marker-pulse {
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 2px solid #DC2626;
+  animation: aquanovaPulse 1.8s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes aquanovaPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aquanova-marker-pulse {
+    animation: none;
+  }
+}
+
+/* Cluster badge overrides */
+.aquanova-cluster-icon {
+  background: transparent;
+  border: none;
+}
+
+.aquanova-cluster-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  background-color: #071B2B;
+  color: #FFFFFF;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 600;
+  font-size: 13px;
+  border: 3px solid #00B4D8;
+  box-shadow: 0 4px 12px rgba(7, 27, 43, 0.3);
+}
+
+.aquanova-cluster-badge.has-high {
+  border-color: #DC2626;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 10px 25px -5px rgba(7, 27, 43, 0.2);
+}
+
+.leaflet-popup-content {
+  margin: 0;
+  width: 300px !important;
+}

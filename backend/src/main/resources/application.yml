@@ -1,0 +1,42 @@
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: aquanova-backend
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/aquanova_db
+    username: root
+    password: divya2308#
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 5MB
+      max-request-size: 25MB
+
+aquanova:
+  jwt:
+    secret: YOUR_SECRET_KEY
+    expiration-ms: 86400000
+
+  storage:
+    upload-dir: ./uploads
+
+  cors:
+    allowed-origins: http://localhost:3000,http://localhost:5173
+
+  seed:
+    enabled: true

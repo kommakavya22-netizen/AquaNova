@@ -1,0 +1,8 @@
+{
+  "name": "AquaNova",
+  "description": "Smart Water Loss Reporting & Management Platform connecting citizens, service coordinators, and field technicians.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
